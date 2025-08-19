@@ -1,0 +1,74 @@
+.album-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1rem;
+
+  h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 1.5rem auto;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    outline: none;
+    transition: all 0.2s ease;
+
+    &:focus {
+      border-color: #1db954; 
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    &::placeholder {
+      color: #aaa;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+
+    li.album-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 0.5rem;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      img {
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+        max-width: 100%;
+      }
+
+      .info {
+        h3 {
+          font-size: 1rem;
+          margin: 0.3rem 0;
+        }
+
+        p {
+          font-size: 0.85rem;
+          color: #555;
+        }
+      }
+    }
+  }
+}

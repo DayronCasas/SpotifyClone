@@ -1,0 +1,25 @@
+<div class="search-container">
+  <h2>Resultados para "{{ query }}"</h2>
+
+  <p *ngIf="loading" class="status-text">Cargando...</p>
+  <p *ngIf="error" class="status-text error">{{ error }}</p>
+
+  <ul *ngIf="results.length > 0" class="results">
+    <li *ngFor="let track of results; trackBy: trackId" class="track-item">
+      <img *ngIf="track.album?.images?.[0]?.url"
+           [src]="track.album.images[0].url"
+           class="album-cover" />
+      <div class="track-info">
+        <span class="track-name">{{ track.name }}</span>
+        <span class="track-artist">{{ track.artists[0].name }}</span>
+      </div>
+      <a [href]="track.external_urls.spotify"
+         target="_blank"
+         class="listen-link">Escuchar</a>
+    </li>
+  </ul>
+
+  <p *ngIf="!loading && results.length === 0 && query">
+    No se encontraron resultados.
+  </p>
+</div>

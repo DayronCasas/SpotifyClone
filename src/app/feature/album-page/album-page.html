@@ -1,0 +1,25 @@
+<div class="album-container">
+  <h2>Álbumes</h2>
+
+  
+  <input
+    type="text"
+    placeholder="Busca un artista..."
+    [(ngModel)]="searchQuery"
+    (keyup.enter)="fetchAlbums(searchQuery)"
+  />
+
+  <div *ngIf="loading">Cargando álbumes...</div>
+  <div *ngIf="error">{{ error }}</div>
+
+  <ul>
+    <li *ngFor="let album of albumsDisplay" [routerLink]="['/albums', album.id]" class="album-card">
+      <img *ngIf="album.images.length > 0" [src]="album.images[0]" alt="{{ album.name }}" />
+      <div class="info">
+        <h3>{{ album.name }}</h3>
+        <p>Artistas: {{ album.artists }}</p>
+        <p>Fecha: {{ album.release_date }}</p>
+      </div>
+    </li>
+  </ul>
+</div>

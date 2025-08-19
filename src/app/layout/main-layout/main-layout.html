@@ -1,0 +1,54 @@
+<nav class="fixed bg-gray-900 border-gray-200 w-full shadow-md z-50">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto px-6 py-4">
+    
+    <a routerLink="/" class="flex items-center gap-4">
+      <img src="https://www.freepnglogos.com/uploads/spotify-logo-png/spotify-logo-spotify-symbol-3.png"
+           class="h-10" alt="Spotify Logo"/>
+      <span class="self-center text-2xl font-bold text-white">Spotifake</span>
+    </a>
+
+    <div class="hidden md:flex flex-1 justify-center px-6">
+      <div class="flex items-center bg-white rounded-lg shadow-md overflow-hidden w-full max-w-lg">
+        <input [(ngModel)]="query"
+               placeholder="Busca una canción..."
+               class="flex-1 px-4 py-2 text-black outline-none"/>
+        <button (click)="search()" 
+                class="px-4 py-2 bg-green-600 text-white font-bold hover:bg-green-700 transition">
+          Buscar
+        </button>
+      </div>
+    </div>
+   
+    <div class="flex md:order-2">
+      @if (authApi.isLoggedIn) {
+        <button type="button"
+                class="cursor-pointer inline-flex items-center text-sm bg-gray-800 rounded-full md:me-0 ml-4">
+          <img class="size-8 rounded-full" src="https://flowbite.com/docs/images/people/profile-picture-3.jpg"
+               alt="user photo">
+        </button>
+      } @else {
+        <button type="button"
+                (click)="login()"
+                class="cursor-pointer inline-flex items-center px-4 py-2 justify-center text-sm border-2 border-white text-white rounded-lg hover:bg-green-600 transition">
+          Login
+        </button>
+      }
+    </div>
+   
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1">
+      <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border md:space-x-6 md:flex-row md:mt-0">
+        <li>
+          <a routerLink="albums"
+             routerLinkActive="bg-green-600"
+             class="block py-2 px-5 text-white rounded-md hover:bg-green-700 transition">
+            Albums
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="content pt-24 px-6">
+  <router-outlet/>
+</main>

@@ -1,0 +1,25 @@
+<div *ngIf="album() as a" class="album-detail-container">
+  <div class="header">
+    <img *ngIf="a.images?.length" [src]="a.images[0].url" width="200" />
+    <div class="info">
+      <h2>{{ a.name }}</h2>
+      <p>
+        Artistas: {{ formatArtists(a.artists) }}<br />
+        Lanzamiento: {{ a.release_date || 'Desconocida' }}<br />
+        Total tracks: {{ a.total_tracks || '-' }}
+      </p>
+    </div>
+  </div>
+
+  <h3>Tracks</h3>
+  <ul>
+    <li *ngFor="let track of a.tracks?.items || []; trackBy: trackId">
+      {{ track.track_number }}. {{ track.name }} - {{ formatArtists(track.artists) }}
+      <a *ngIf="track.preview_url" [href]="track.preview_url" target="_blank">▶ Preview</a>
+    </li>
+  </ul>
+</div>
+
+<div *ngIf="!album()">
+  <p>Cargando detalles del álbum...</p>
+</div>

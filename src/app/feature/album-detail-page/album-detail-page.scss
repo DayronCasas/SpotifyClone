@@ -1,0 +1,56 @@
+.album-detail-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+
+  .header {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    img {
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .info {
+      h2 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.8rem;
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: #555;
+      }
+    }
+  }
+
+  h3 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+
+    li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #eee;
+
+      a {
+        margin-left: 0.5rem;
+        color: #1db954;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: #14833b;
+        }
+      }
+    }
+  }
+}
